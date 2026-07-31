@@ -10,5 +10,7 @@ class RequestContextFilter(logging.Filter):
     """Добавляет request_id из contextvars во все записи лога."""
 
     def filter(self, record: logging.LogRecord) -> bool:
-        record.request_id = request_id_var.get("")
+        rid = request_id_var.get("")
+        if rid:
+            record.request_id = rid
         return True

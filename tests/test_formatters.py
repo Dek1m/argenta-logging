@@ -158,7 +158,7 @@ def test_filter_default_empty():
     record = _make_record()
     request_id_var.set("")
     filt.filter(record)
-    assert record.request_id == ""
+    assert not hasattr(record, "request_id")
 
 
 # ─── MeasureDuration ─────────────────────────────────────────────
